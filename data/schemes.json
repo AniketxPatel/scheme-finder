@@ -6,6 +6,8 @@
     "state": null,
     "district": null,
     "category": "agriculture",
+    "short_description": "Central income support scheme providing Rs. 6,000 per year to landholding farmer families.",
+    "eligibility_summary": "Landholding farmer families where the applicant is at least 18 years old.",
     "source": {
       "url": "https://pmkisan.gov.in/",
       "last_verified_at": "2026-12-01",
@@ -54,6 +56,8 @@
     "state": null,
     "district": null,
     "category": "health",
+    "short_description": "National health assurance scheme offering up to Rs. 5 lakh per family per year for hospitalization.",
+    "eligibility_summary": "Low-income households (annual income up to Rs. 1,20,000) or senior citizens aged 70+.",
     "source": {
       "url": "https://pmjay.gov.in/",
       "last_verified_at": "2026-12-01",
@@ -102,6 +106,8 @@
     "state": null,
     "district": null,
     "category": "pension",
+    "short_description": "Non-contributory monthly old age pension for senior citizens from Below Poverty Line households.",
+    "eligibility_summary": "Citizens aged 60 years or older with annual household income up to Rs. 1,00,000 (BPL).",
     "source": {
       "url": "https://nsap.nic.in/",
       "last_verified_at": "2026-12-01",
@@ -151,6 +157,8 @@
     "state": null,
     "district": null,
     "category": "women_and_child",
+    "short_description": "Government-backed savings account for a girl child's future education and marriage expenses.",
+    "eligibility_summary": "Girl child under 10 years of age; account opened by a parent or legal guardian.",
     "source": {
       "url": "https://www.nsiindia.gov.in/",
       "last_verified_at": "2026-12-01",
@@ -199,6 +207,8 @@
     "state": null,
     "district": null,
     "category": "education",
+    "short_description": "Central scholarship covering tuition fees and academic allowance for Scheduled Caste students.",
+    "eligibility_summary": "Scheduled Caste (SC) students in post-matric courses with annual family income up to Rs. 2,50,000.",
     "source": {
       "url": "https://scholarships.gov.in/",
       "last_verified_at": "2026-12-01",
@@ -255,6 +265,8 @@
     "state": null,
     "district": null,
     "category": "employment_and_business",
+    "short_description": "Collateral-free micro-enterprise credit scheme for small businesses, shopkeepers, and artisans.",
+    "eligibility_summary": "Adults aged 18+ running non-farm micro or small income-generating enterprises.",
     "source": {
       "url": "https://www.mudra.org.in/",
       "last_verified_at": "2026-12-01",
@@ -304,6 +316,8 @@
     "state": null,
     "district": null,
     "category": "skill_and_livelihood",
+    "short_description": "End-to-end support for traditional artisans with skill training, toolkit voucher, and low-interest loans.",
+    "eligibility_summary": "Artisans and craftspeople aged 18+ engaged in 18 eligible traditional trades.",
     "source": {
       "url": "https://pmvishwakarma.gov.in/",
       "last_verified_at": "2026-12-01",
@@ -353,6 +367,8 @@
     "state": null,
     "district": null,
     "category": "housing",
+    "short_description": "Rural housing assistance scheme helping homeless or kutcha-house families build a pucca house.",
+    "eligibility_summary": "Adult heads of low-income rural households meeting SECC/Awaas+ housing deprivation criteria.",
     "source": {
       "url": "https://pmayg.nic.in/",
       "last_verified_at": "2026-12-01",

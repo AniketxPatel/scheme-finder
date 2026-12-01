@@ -12,7 +12,7 @@ EligibilityStatus = Literal["eligible", "maybe", "not_eligible"]
 class SchemeMatchResult(BaseModel):
     scheme_id: str
     scheme_name: str
-    level: Literal["central", "state"]
+    level: Literal["central", "state", "district"]
     state: str | None = None
     status: EligibilityStatus
     matched_reasons: list[str] = []

@@ -3,7 +3,14 @@ from fastapi.testclient import TestClient
 from app.core.config import load_rag_chunks, load_schemes
 from app.main import app
 from app.schemas.profile import UserProfile
-from app.schemas.scheme import RuleNode
+from app.schemas.scheme import (
+    BenefitInfo,
+    ReviewTrust,
+    RuleNode,
+    Scheme,
+    SchemeDetail,
+    SourceInfo,
+)
 from app.services.rules_engine import evaluate_node, match_schemes
 
 client = TestClient(app)
@@ -47,9 +54,51 @@ def test_match_farmer_profile() -> None:
 def test_api_endpoints() -> None:
     assert client.get("/health").status_code == 200
     assert len(client.get("/api/v1/schemes").json()) >= 8
-    assert client.get("/api/v1/schemes/pm-kisan").status_code == 200
+
+    detail_resp = client.get("/api/v1/schemes/pm-kisan")
+    assert detail_resp.status_code == 200
+    detail = detail_resp.json()
+    assert detail["name"] == "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)"
+    assert detail["level"] == "central"
+    assert detail["jurisdiction"] == "All India"
+    assert detail["official_source_url"] == "https://pmkisan.gov.in/"
+    assert detail["last_verified_at"] == "2026-12-01"
+    assert detail["review_status"] == "verified_by_reviewer"
+    assert detail["missing_fields"] == []
+
     assert client.get("/api/v1/schemes/does-not-exist").status_code == 404
     assert len(client.get("/api/v1/schemes/pm-kisan/chunks").json()) >= 1
+
+    resp = client.post(
+        "/api/v1/eligibility/check",
+        json={"age": 65, "annual_income": 80000, "gender": "female"},
+    )
+    assert resp.status_code == 200
+    eligible_ids = {s["scheme_id"] for s in resp.json()["eligible"]}
+    assert "ignoaps" in eligible_ids
+    assert "ayushman-bharat-pmjay" in eligible_ids
+
+
+def test_scheme_detail_surfaces_missing_fields() -> None:
+    sparse = Scheme(
+        id="sparse-state",
+        name="Sparse State Scheme",
+        level="state",
+        category="welfare",
+        source=SourceInfo(url="https://example.gov.in/", last_verified_at="2026-12-01"),
+        eligibility_rules=RuleNode(field="age", op="gte", value=18),
+        benefit=BenefitInfo(),
+        trust=ReviewTrust(trust_label="auto_extracted_unreviewed"),
+    )
+    detail = SchemeDetail.from_scheme(sparse)
+    assert detail.missing_fields == [
+        "jurisdiction",
+        "short_description",
+        "benefit_summary",
+        "eligibility_summary",
+        "documents_required",
+        "how_to_apply",
+    ]
 
     resp = client.post(
         "/api/v1/eligibility/check",
