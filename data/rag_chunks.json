@@ -1,0 +1,74 @@
+[
+  {
+    "id": "pm-kisan-01",
+    "scheme_id": "pm-kisan",
+    "section": "Eligibility & Benefit",
+    "language": "en",
+    "citation_ref": "pmkisan.gov.in - Scheme Guidelines",
+    "last_updated_at": "2026-12-01",
+    "text": "Under PM-KISAN, all landholding farmer families are provided Rs. 6,000 per year in three equal four-monthly installments of Rs. 2,000 directly into Aadhaar-seeded bank accounts. e-KYC is mandatory for receiving installments."
+  },
+  {
+    "id": "ayushman-bharat-01",
+    "scheme_id": "ayushman-bharat-pmjay",
+    "section": "Coverage & Senior Citizen Extension",
+    "language": "en",
+    "citation_ref": "pmjay.gov.in - About PM-JAY",
+    "last_updated_at": "2026-12-01",
+    "text": "AB-PMJAY provides health cover of Rs. 5 lakh per family per year for secondary and tertiary care hospitalization across empanelled public and private hospitals. Senior citizens aged 70 years and above are covered irrespective of socio-economic status."
+  },
+  {
+    "id": "ignoaps-01",
+    "scheme_id": "ignoaps",
+    "section": "Age & BPL Criteria",
+    "language": "en",
+    "citation_ref": "nsap.nic.in - NSAP Guidelines",
+    "last_updated_at": "2026-12-01",
+    "text": "IGNOAPS provides monthly pension to persons aged 60 years or above belonging to a household below the poverty line (BPL). Central assistance is Rs. 200 per month for ages 60-79 and Rs. 500 per month for ages 80 and above, often supplemented by state governments."
+  },
+  {
+    "id": "sukanya-samriddhi-01",
+    "scheme_id": "sukanya-samriddhi",
+    "section": "Account Opening & Maturity",
+    "language": "en",
+    "citation_ref": "nsiindia.gov.in - SSY Rules",
+    "last_updated_at": "2026-12-01",
+    "text": "A Sukanya Samriddhi Account can be opened by a natural or legal guardian in the name of a girl child below 10 years of age. Minimum deposit is Rs. 250 and maximum is Rs. 1.5 lakh per financial year. The account matures 21 years from the date of opening."
+  },
+  {
+    "id": "nsp-post-matric-sc-01",
+    "scheme_id": "nsp-post-matric-sc",
+    "section": "Income Ceiling & Application",
+    "language": "en",
+    "citation_ref": "scholarships.gov.in - PMS-SC Guidelines",
+    "last_updated_at": "2026-12-01",
+    "text": "Scheduled Caste students pursuing post-matriculation courses whose parents' or guardians' annual income from all sources does not exceed Rs. 2,50,000 are eligible for tuition fee reimbursement and academic allowance."
+  },
+  {
+    "id": "pm-mudra-01",
+    "scheme_id": "pm-mudra-shishu",
+    "section": "Loan Categories",
+    "language": "en",
+    "citation_ref": "mudra.org.in - PMMY Offerings",
+    "last_updated_at": "2026-12-01",
+    "text": "PMMY provides collateral-free loans to non-corporate, non-farm small and micro enterprises through banks, RRBs, and MFIs. Categories include Shishu (up to Rs. 50,000), Kishore (Rs. 50,001 to Rs. 5 lakh), Tarun (Rs. 5 lakh to Rs. 10 lakh), and Tarun Plus."
+  },
+  {
+    "id": "pm-vishwakarma-01",
+    "scheme_id": "pm-vishwakarma",
+    "section": "Eligibility & Benefits",
+    "language": "en",
+    "citation_ref": "pmvishwakarma.gov.in - Scheme Guidelines",
+    "last_updated_at": "2026-12-01",
+    "text": "Artisans and craftspeople aged 18+ working with hands and tools in 18 traditional trades are eligible for PM Vishwakarma recognition, skill training with a Rs. 500/day stipend, Rs. 15,000 toolkit incentive, and collateral-free credit support."
+  },
+  {
+    "id": "pmay-gramin-01",
+    "scheme_id": "pmay-gramin",
+    "section": "Financial Assistance",
+    "language": "en",
+    "citation_ref": "pmayg.nic.in - Framework for Implementation",
+    "last_updated_at": "2026-12-01",
+    "text": "PMAY-G provides financial assistance of Rs. 1,20,000 in plain areas and Rs. 1,30,000 in hilly/difficult areas to eligible rural households for constructing a pucca house, plus convergence with MGNREGS for unskilled wage labour."
+  }
+]

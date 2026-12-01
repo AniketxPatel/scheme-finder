@@ -1,0 +1,398 @@
+[
+  {
+    "id": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "level": "central",
+    "state": null,
+    "district": null,
+    "category": "agriculture",
+    "source": {
+      "url": "https://pmkisan.gov.in/",
+      "last_verified_at": "2026-12-01",
+      "language": "en",
+      "status": "active"
+    },
+    "eligibility_rules": {
+      "all": [
+        {
+          "field": "is_farmer",
+          "op": "eq",
+          "value": true,
+          "reason": "Applicant must be a landholding farmer family"
+        },
+        {
+          "field": "age",
+          "op": "gte",
+          "value": 18,
+          "reason": "Applicant must be at least 18 years old"
+        }
+      ]
+    },
+    "benefit": {
+      "summary": "Direct income support to landholding farmer families across India.",
+      "amount": "Rs. 6,000 per year in three equal installments of Rs. 2,000",
+      "documents_required": [
+        "Aadhaar Card",
+        "Landholding papers / Khatauni",
+        "Bank account details (Aadhaar-seeded)"
+      ],
+      "how_to_apply": "Register online via PM-KISAN portal (New Farmer Registration) or through a Common Service Centre (CSC).",
+      "application_url": "https://pmkisan.gov.in/",
+      "deadline_or_renewal": "Ongoing; requires e-KYC completion"
+    },
+    "trust": {
+      "trust_label": "verified_by_reviewer",
+      "reviewed_by": "phase1-seed",
+      "reviewed_at": "2026-12-01",
+      "source_changed_later": false
+    }
+  },
+  {
+    "id": "ayushman-bharat-pmjay",
+    "name": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+    "level": "central",
+    "state": null,
+    "district": null,
+    "category": "health",
+    "source": {
+      "url": "https://pmjay.gov.in/",
+      "last_verified_at": "2026-12-01",
+      "language": "en",
+      "status": "active"
+    },
+    "eligibility_rules": {
+      "any": [
+        {
+          "field": "annual_income",
+          "op": "lte",
+          "value": 120000,
+          "reason": "Low-income household eligible under SECC/state-extended criteria"
+        },
+        {
+          "field": "age",
+          "op": "gte",
+          "value": 70,
+          "reason": "Senior citizens aged 70+ are covered irrespective of income"
+        }
+      ]
+    },
+    "benefit": {
+      "summary": "Cashless secondary and tertiary hospitalization cover at empanelled public and private hospitals.",
+      "amount": "Up to Rs. 5,00,000 per family per year",
+      "documents_required": [
+        "Aadhaar Card",
+        "Ration Card / SECC family ID",
+        "Mobile number for Ayushman Card e-KYC"
+      ],
+      "how_to_apply": "Check eligibility on beneficiary.nha.gov.in or visit an Ayushman Mitra at an empanelled hospital / CSC.",
+      "application_url": "https://beneficiary.nha.gov.in/",
+      "deadline_or_renewal": "Annual family cover, no enrolment fee"
+    },
+    "trust": {
+      "trust_label": "verified_by_reviewer",
+      "reviewed_by": "phase1-seed",
+      "reviewed_at": "2026-12-01",
+      "source_changed_later": false
+    }
+  },
+  {
+    "id": "ignoaps",
+    "name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+    "level": "central",
+    "state": null,
+    "district": null,
+    "category": "pension",
+    "source": {
+      "url": "https://nsap.nic.in/",
+      "last_verified_at": "2026-12-01",
+      "language": "en",
+      "status": "active"
+    },
+    "eligibility_rules": {
+      "all": [
+        {
+          "field": "age",
+          "op": "gte",
+          "value": 60,
+          "reason": "Applicant must be 60 years of age or older"
+        },
+        {
+          "field": "annual_income",
+          "op": "lte",
+          "value": 100000,
+          "reason": "Applicant must belong to a Below Poverty Line (BPL) household"
+        }
+      ]
+    },
+    "benefit": {
+      "summary": "Monthly social security pension for senior citizens from BPL households.",
+      "amount": "Rs. 200/month (age 60-79) or Rs. 500/month (age 80+) central share, plus state top-up",
+      "documents_required": [
+        "Aadhaar Card",
+        "Age proof (Birth certificate / Voter ID / School certificate)",
+        "BPL Ration Card or Income Certificate",
+        "Bank / Post Office passbook"
+      ],
+      "how_to_apply": "Apply via State Social Welfare Department portal, Gram Panchayat, or Urban Local Body office.",
+      "application_url": "https://nsap.nic.in/",
+      "deadline_or_renewal": "Ongoing; annual life certificate may be required"
+    },
+    "trust": {
+      "trust_label": "verified_by_reviewer",
+      "reviewed_by": "phase1-seed",
+      "reviewed_at": "2026-12-01",
+      "source_changed_later": false
+    }
+  },
+  {
+    "id": "sukanya-samriddhi",
+    "name": "Sukanya Samriddhi Yojana (SSY)",
+    "level": "central",
+    "state": null,
+    "district": null,
+    "category": "women_and_child",
+    "source": {
+      "url": "https://www.nsiindia.gov.in/",
+      "last_verified_at": "2026-12-01",
+      "language": "en",
+      "status": "active"
+    },
+    "eligibility_rules": {
+      "all": [
+        {
+          "field": "gender",
+          "op": "eq",
+          "value": "female",
+          "reason": "Account can only be opened in the name of a girl child"
+        },
+        {
+          "field": "age",
+          "op": "lt",
+          "value": 10,
+          "reason": "Girl child must be under 10 years of age at account opening"
+        }
+      ]
+    },
+    "benefit": {
+      "summary": "Government-backed small savings scheme for a girl child's education and marriage with tax benefits under Section 80C.",
+      "amount": "8.2% p.a. compounded annually (government-notified rate); deposits from Rs. 250 to Rs. 1,50,000/year",
+      "documents_required": [
+        "Girl child's Birth Certificate",
+        "Parent/Guardian Aadhaar Card and PAN Card",
+        "Address proof and passport-size photographs"
+      ],
+      "how_to_apply": "Visit any India Post office or authorized public/private sector bank with parent/guardian KYC.",
+      "application_url": "https://www.nsiindia.gov.in/",
+      "deadline_or_renewal": "Deposits for 15 years; matures at 21 years from opening"
+    },
+    "trust": {
+      "trust_label": "verified_by_reviewer",
+      "reviewed_by": "phase1-seed",
+      "reviewed_at": "2026-12-01",
+      "source_changed_later": false
+    }
+  },
+  {
+    "id": "nsp-post-matric-sc",
+    "name": "Post-Matric Scholarship for SC Students",
+    "level": "central",
+    "state": null,
+    "district": null,
+    "category": "education",
+    "source": {
+      "url": "https://scholarships.gov.in/",
+      "last_verified_at": "2026-12-01",
+      "language": "en",
+      "status": "active"
+    },
+    "eligibility_rules": {
+      "all": [
+        {
+          "field": "is_student",
+          "op": "eq",
+          "value": true,
+          "reason": "Applicant must be enrolled in post-matriculation studies"
+        },
+        {
+          "field": "category",
+          "op": "eq",
+          "value": "sc",
+          "reason": "Scheme is reserved for Scheduled Caste (SC) students"
+        },
+        {
+          "field": "annual_income",
+          "op": "lte",
+          "value": 250000,
+          "reason": "Annual family income must not exceed Rs. 2,50,000"
+        }
+      ]
+    },
+    "benefit": {
+      "summary": "Covers compulsory non-refundable tuition fees and monthly academic allowance for SC students.",
+      "amount": "Full tuition fee reimbursement + academic allowance of Rs. 2,500 to Rs. 13,500/year",
+      "documents_required": [
+        "Aadhaar Card",
+        "SC Caste Certificate",
+        "Family Income Certificate",
+        "Previous year marksheet & current Bonafide Student Certificate",
+        "Bank passbook"
+      ],
+      "how_to_apply": "Register and submit application on National Scholarship Portal (scholarships.gov.in) or State Scholarship Portal.",
+      "application_url": "https://scholarships.gov.in/",
+      "deadline_or_renewal": "Annual application and renewal before portal deadline"
+    },
+    "trust": {
+      "trust_label": "verified_by_reviewer",
+      "reviewed_by": "phase1-seed",
+      "reviewed_at": "2026-12-01",
+      "source_changed_later": false
+    }
+  },
+  {
+    "id": "pm-mudra-shishu",
+    "name": "Pradhan Mantri Mudra Yojana (PMMY)",
+    "level": "central",
+    "state": null,
+    "district": null,
+    "category": "employment_and_business",
+    "source": {
+      "url": "https://www.mudra.org.in/",
+      "last_verified_at": "2026-12-01",
+      "language": "en",
+      "status": "active"
+    },
+    "eligibility_rules": {
+      "all": [
+        {
+          "field": "age",
+          "op": "gte",
+          "value": 18,
+          "reason": "Applicant must be at least 18 years old"
+        },
+        {
+          "field": "occupation",
+          "op": "in",
+          "value": ["small_business", "shopkeeper", "self_employed", "artisan", "vendor"],
+          "reason": "For non-farm micro/small income-generating enterprises"
+        }
+      ]
+    },
+    "benefit": {
+      "summary": "Collateral-free micro-enterprise loans under Shishu, Kishore, Tarun, and Tarun Plus categories.",
+      "amount": "Collateral-free loans up to Rs. 20,00,000 (Shishu up to Rs. 50,000)",
+      "documents_required": [
+        "Aadhaar Card & PAN Card",
+        "Business address / registration proof",
+        "Bank statement (last 6 months)",
+        "Quotation for machinery/equipment if applicable"
+      ],
+      "how_to_apply": "Apply online via JanSamarth portal (jansamarth.in) or at any scheduled commercial bank, RRB, or MFI.",
+      "application_url": "https://www.jansamarth.in/",
+      "deadline_or_renewal": "Ongoing"
+    },
+    "trust": {
+      "trust_label": "verified_by_reviewer",
+      "reviewed_by": "phase1-seed",
+      "reviewed_at": "2026-12-01",
+      "source_changed_later": false
+    }
+  },
+  {
+    "id": "pm-vishwakarma",
+    "name": "PM Vishwakarma Scheme",
+    "level": "central",
+    "state": null,
+    "district": null,
+    "category": "skill_and_livelihood",
+    "source": {
+      "url": "https://pmvishwakarma.gov.in/",
+      "last_verified_at": "2026-12-01",
+      "language": "en",
+      "status": "active"
+    },
+    "eligibility_rules": {
+      "all": [
+        {
+          "field": "age",
+          "op": "gte",
+          "value": 18,
+          "reason": "Applicant must be at least 18 years old"
+        },
+        {
+          "field": "occupation",
+          "op": "in",
+          "value": ["artisan", "craftsperson", "carpenter", "blacksmith", "tailor", "potter", "barber"],
+          "reason": "Must be engaged in one of the 18 traditional artisan trades"
+        }
+      ]
+    },
+    "benefit": {
+      "summary": "Skill training with stipend, toolkit incentive, and collateral-free enterprise credit at 5% interest.",
+      "amount": "Rs. 500/day training stipend + Rs. 15,000 toolkit e-voucher + up to Rs. 3,00,000 loan",
+      "documents_required": [
+        "Aadhaar Card",
+        "Ration Card",
+        "Bank account details",
+        "Mobile number linked with Aadhaar"
+      ],
+      "how_to_apply": "Register through nearest Common Service Centre (CSC) with Aadhaar biometric verification.",
+      "application_url": "https://pmvishwakarma.gov.in/",
+      "deadline_or_renewal": "Ongoing; one member per family"
+    },
+    "trust": {
+      "trust_label": "verified_by_reviewer",
+      "reviewed_by": "phase1-seed",
+      "reviewed_at": "2026-12-01",
+      "source_changed_later": false
+    }
+  },
+  {
+    "id": "pmay-gramin",
+    "name": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G)",
+    "level": "central",
+    "state": null,
+    "district": null,
+    "category": "housing",
+    "source": {
+      "url": "https://pmayg.nic.in/",
+      "last_verified_at": "2026-12-01",
+      "language": "en",
+      "status": "active"
+    },
+    "eligibility_rules": {
+      "all": [
+        {
+          "field": "annual_income",
+          "op": "lte",
+          "value": 300000,
+          "reason": "Rural household must meet low-income / housing deprivation criteria"
+        },
+        {
+          "field": "age",
+          "op": "gte",
+          "value": 18,
+          "reason": "Adult head of household"
+        }
+      ]
+    },
+    "benefit": {
+      "summary": "Financial assistance to homeless or kutcha-house rural families to build a pucca house with basic amenities.",
+      "amount": "Rs. 1,20,000 (plain areas) or Rs. 1,30,000 (hilly/difficult areas) + MGNREGS wages",
+      "documents_required": [
+        "Aadhaar Card",
+        "Job Card (MGNREGS) if available",
+        "Bank passbook",
+        "Swachh Bharat Mission (SBM) number"
+      ],
+      "how_to_apply": "Beneficiaries are identified via SECC/Awaas+ survey and verified by the Gram Sabha.",
+      "application_url": "https://pmayg.nic.in/",
+      "deadline_or_renewal": "Phase-wise Gram Sabha verification"
+    },
+    "trust": {
+      "trust_label": "verified_by_reviewer",
+      "reviewed_by": "phase1-seed",
+      "reviewed_at": "2026-12-01",
+      "source_changed_later": false
+    }
+  }
+]
