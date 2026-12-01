@@ -1,4 +1,6 @@
+import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from app.core.config import load_rag_chunks, load_schemes
 from app.main import app
@@ -16,12 +18,46 @@ from app.services.rules_engine import evaluate_node, match_schemes
 client = TestClient(app)
 
 
+def _profile(**overrides: object) -> UserProfile:
+    base: dict[str, object] = {
+        "state": "Gujarat",
+        "age": 30,
+        "gender": "male",
+        "annual_income": 100000,
+        "occupation": "farmer",
+        "category": "general",
+        "family_size": 4,
+        "is_student": False,
+        "is_farmer": True,
+        "has_disability": False,
+    }
+    base.update(overrides)
+    return UserProfile.model_validate(base)
+
+
 def test_seed_dataset_validates_and_links() -> None:
     schemes = load_schemes()
     chunks = load_rag_chunks()
     assert len(schemes) >= 8
     scheme_ids = {s.id for s in schemes}
     assert all(c.scheme_id in scheme_ids for c in chunks)
+
+
+def test_user_profile_validation_and_privacy() -> None:
+    p = _profile(state="  Maharashtra ", gender="FEMALE", district="  ", marital_status="Married")
+    assert p.state == "maharashtra"
+    assert p.gender == "female"
+    assert p.district is None
+    assert p.marital_status == "married"
+
+    with pytest.raises(ValidationError):
+        _profile(aadhaar="1234-5678-9012")  # Rejects unrequested PII
+
+    with pytest.raises(ValidationError):
+        _profile(age=150)
+
+    with pytest.raises(ValidationError):
+        _profile(annual_income=-1)
 
 
 def test_rules_engine_tri_state_and_negation() -> None:
@@ -33,17 +69,19 @@ def test_rules_engine_tri_state_and_negation() -> None:
             ]
         }
     )
-    assert evaluate_node(rule, UserProfile(age=25, is_student=False))[0] == "eligible"
-    assert evaluate_node(rule, UserProfile(age=25, is_student=True))[0] == "not_eligible"
-    status, _, _, missing = evaluate_node(rule, UserProfile(age=25))
+    assert evaluate_node(rule, _profile(age=25, is_student=False))[0] == "eligible"
+    assert evaluate_node(rule, _profile(age=25, is_student=True))[0] == "not_eligible"
+
+    opt_rule = RuleNode(field="marital_status", op="eq", value="widowed")
+    status, _, _, missing = evaluate_node(opt_rule, _profile())
     assert status == "maybe"
-    assert missing == ["is_student"]
+    assert missing == ["marital_status"]
 
 
 def test_match_farmer_profile() -> None:
     res = match_schemes(
         load_schemes(),
-        UserProfile(age=45, annual_income=90000, is_farmer=True, is_student=False, gender="male"),
+        _profile(age=45, annual_income=90000, is_farmer=True, is_student=False, gender="male"),
     )
     eligible_ids = {s.scheme_id for s in res.eligible}
     not_eligible_ids = {s.scheme_id for s in res.not_eligible}
@@ -71,7 +109,7 @@ def test_api_endpoints() -> None:
 
     resp = client.post(
         "/api/v1/eligibility/check",
-        json={"age": 65, "annual_income": 80000, "gender": "female"},
+        json=_profile(age=65, annual_income=80000, gender="female").model_dump(),
     )
     assert resp.status_code == 200
     eligible_ids = {s["scheme_id"] for s in resp.json()["eligible"]}
@@ -99,12 +137,3 @@ def test_scheme_detail_surfaces_missing_fields() -> None:
         "documents_required",
         "how_to_apply",
     ]
-
-    resp = client.post(
-        "/api/v1/eligibility/check",
-        json={"age": 65, "annual_income": 80000, "gender": "female"},
-    )
-    assert resp.status_code == 200
-    eligible_ids = {s["scheme_id"] for s in resp.json()["eligible"]}
-    assert "ignoaps" in eligible_ids
-    assert "ayushman-bharat-pmjay" in eligible_ids
