@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal, NamedTuple
+
+from pydantic import BaseModel
 
 from app.schemas.profile import UserProfile
 from app.schemas.result import EligibilityStatus, MatchResponse, SchemeMatchResult
@@ -17,6 +19,44 @@ _OPS = {
     "not_in": lambda a, b: a not in b,
     "contains": lambda a, b: b in a,
 }
+
+_SINGLE_OP_MAP = {
+    "==": "eq",
+    ">": "gt",
+    ">=": "gte",
+    "<": "lt",
+    "<=": "lte",
+}
+
+
+class SingleRule(BaseModel):
+    field: str
+    op: Literal["==", ">", ">=", "<", "<="]
+    value: Any
+    reason: str | None = None
+
+
+class SingleRuleResult(NamedTuple):
+    passed: bool
+    reason: str
+
+
+def evaluate_single_rule(profile: UserProfile, rule: SingleRule) -> SingleRuleResult:
+    """Evaluate one rule deterministically against a Use`rProfile (no scheme logic)."""
+    actual = _get_field(profile, rule.field)
+    if actual is None:
+        return SingleRuleResult(False, f"Missing profile field: {rule.field}")
+
+    label = rule.reason or f"{rule.field} {rule.op} {rule.value}"
+    op_fn = _OPS[_SINGLE_OP_MAP[rule.op]]
+    try:
+        passed = op_fn(_norm(actual), _norm(rule.value))
+    except TypeError:
+        return SingleRuleResult(False, f"Cannot compare {rule.field} with {rule.op} {rule.value}")
+
+    if passed:
+        return SingleRuleResult(True, f"Passed: {label}")
+    return SingleRuleResult(False, f"Failed: {label} (got {actual})")
 
 
 def _norm(val: Any) -> Any:

@@ -13,7 +13,12 @@ from app.schemas.scheme import (
     SchemeDetail,
     SourceInfo,
 )
-from app.services.rules_engine import evaluate_node, match_schemes
+from app.services.rules_engine import (
+    SingleRule,
+    evaluate_node,
+    evaluate_single_rule,
+    match_schemes,
+)
 
 client = TestClient(app)
 
@@ -137,3 +142,23 @@ def test_scheme_detail_surfaces_missing_fields() -> None:
         "documents_required",
         "how_to_apply",
     ]
+
+
+def test_evaluate_single_rule_all_five_operators() -> None:
+    p = _profile(age=60, annual_income=90000, state="Gujarat", family_size=4)
+    assert evaluate_single_rule(p, SingleRule(field="state", op="==", value="gujarat")).passed is True
+    assert evaluate_single_rule(p, SingleRule(field="age", op=">", value=59)).passed is True
+    assert evaluate_single_rule(p, SingleRule(field="age", op=">=", value=60)).passed is True
+    assert evaluate_single_rule(p, SingleRule(field="annual_income", op="<", value=100000)).passed is True
+    assert evaluate_single_rule(p, SingleRule(field="family_size", op="<=", value=4)).passed is True
+
+    failed = evaluate_single_rule(p, SingleRule(field="age", op=">=", value=65))
+    assert failed.passed is False
+    assert "got 60" in failed.reason
+
+    missing = evaluate_single_rule(p, SingleRule(field="district", op="==", value="surat"))
+    assert missing.passed is False
+    assert "Missing profile field: district" in missing.reason
+
+    with pytest.raises(ValidationError):
+        SingleRule(field="age", op="!=", value=60)  # Unsupported operator rejected
